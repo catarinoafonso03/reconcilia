@@ -1,16 +1,14 @@
-# Reconcilia Web MVP v0.3
+# Reconcilia Web MVP v0.6
 
-Nova capacidade: reconciliação 1:N e N:1, além do 1:1.
+## O que foi corrigido
+- Parser BAI específico para PDF.
+- Parser BFA específico para PDF.
+- Parser BIC específico para PDF.
+- Parser BCI específico para PDF.
+- Fallback genérico conservador.
+- Upload bancário em PDF, XLS, XLSX ou CSV.
+- Upload contabilístico em XLS, XLSX ou CSV.
+- Detecção do perfil bancário.
+- Mantidos 1:1, 1:N, N:1, score, explicação e estados.
 
-Regras:
-- 1:1: correspondência exacta/tolerada;
-- 1:N: um movimento bancário pode corresponder a 2-3 movimentos contabilísticos quando a soma coincide e a direcção contabilística é compatível;
-- N:1: vários movimentos bancários podem corresponder a um lançamento contabilístico;
-- N:N não é automatizado e fica para revisão numa versão futura.
-
-O sistema gera IDs de reconciliação REC-0001, etc., e exporta uma folha Agrupamentos.
-
-Executar:
-pip install -r requirements.txt
-uvicorn app:app --reload
-Abrir http://127.0.0.1:8000
+Os quatro formatos foram desenhados a partir dos PDFs de teste fornecidos: BAI, BFA, BIC e BCI.
